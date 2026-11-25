@@ -1,0 +1,29 @@
+[project]
+name = "cityscape"
+version = "0.1.0"
+description = "Printable relief tiles of Dresden from open geodata"
+requires-python = ">=3.13"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+src = ["src"]
+
+[tool.ruff.lint]
+select = ["ALL"]
+ignore = [
+  "COM812", # conflicts with the formatter
+  "CPY001", # no copyright headers
+  "D203",   # conflicts with D211
+  "D213",   # conflicts with D212
+  "PLR2004", # geometry code is full of literal 2s and 3s
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["D", "S101", "INP001", "ANN"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["cityscape"]

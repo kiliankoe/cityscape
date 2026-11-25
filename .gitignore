@@ -1,0 +1,8 @@
+.direnv/
+__pycache__/
+# downloaded geodata, see docs/data-sources.md
+/data/
+# generated tiles
+/out/
+# scratch: test scripts, research page copies
+/tmp/
